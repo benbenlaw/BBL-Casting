@@ -162,7 +162,7 @@ public class SolidifierBlockEntity extends SyncableBlockEntity implements MenuPr
                 boolean fuelBenefited = activeFuelTank != null && currentTemp < recipe.meltingTemp();
                 double finalModifier = getFinalModifier(recipe, activeFuelTank, currentTemp);
 
-                maxProgress = (int) (baseMaxProgress * finalModifier);
+                maxProgress = (int) Math.round(baseMaxProgress * finalModifier);
                 if (maxProgress < 5) maxProgress = 5;
 
                 FluidStack coolantStack = fuelBenefited
@@ -229,8 +229,8 @@ public class SolidifierBlockEntity extends SyncableBlockEntity implements MenuPr
             int fluidTemp = recipe.meltingTemp();
             if (currentTemp < fluidTemp) {
                 int tempDifference = fluidTemp - currentTemp;
-                float tempModifier = (tempDifference / 25f) * 0.01f;
-                finalModifier = recipeModifier - tempModifier;
+                double tempModifier = Math.min((tempDifference / 25.0) * 0.01, 0.9);
+                finalModifier = recipeModifier * (1 - tempModifier);
             }
         }
         return finalModifier;
