@@ -155,7 +155,7 @@ public class ControllerBlockEntity extends SyncableBlockEntity implements MenuPr
 
                     int max = CastingConfig.defaultControllerSpeed.get();
                     int tempDiff = currentTemp - recipe.meltingTemp();
-                    max -= (tempDiff / 100) * 10;
+                    max -= max * (tempDiff / 100) / 20;
                     if (recipe.durationModifier().isPresent()) {
                         max = (int) (max * recipe.durationModifier().get());
                     }
